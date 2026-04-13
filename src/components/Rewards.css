@@ -1,0 +1,84 @@
+.rewards-section {
+  padding: 8rem 2rem 4rem;
+  min-height: 100vh;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.reward-card {
+  background: rgba(8, 12, 24, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2.22rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lvl-badge-large {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 15px var(--color-primary);
+}
+
+.milestone-dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+.milestone-dot.active {
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+  box-shadow: 0 0 15px var(--color-primary);
+}
+
+.quest-item {
+  transition: 0.3s;
+}
+.quest-item:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(15, 240, 252, 0.2);
+}
+
+.leader-row {
+  border-radius: 4px;
+  transition: 0.2s;
+}
+.leader-row:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.sys-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+}

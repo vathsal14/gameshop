@@ -1,0 +1,230 @@
+.wallet-section {
+  padding: 8rem 2rem 4rem;
+  min-height: 100vh;
+}
+
+.wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+}
+
+.wallet-card {
+  background: rgba(8, 12, 24, 0.4);
+  border: 1px solid rgba(15, 240, 252, 0.1);
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.wallet-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(15, 240, 252, 0.03) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.balance-amount {
+  font-family: var(--font-heading);
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(15, 240, 252, 0.3);
+}
+
+/* Custom Checkbox as Toggle */
+.security-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+}
+
+.security-toggle input {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 9px;
+  position: relative;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.security-toggle input:checked {
+  background: var(--color-primary);
+}
+
+.security-toggle input::before {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.security-toggle input:checked::before {
+  left: 18px;
+}
+
+/* Visualization */
+.viz-container {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 1rem;
+}
+
+.graph-bars {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.graph-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--color-primary), transparent);
+  border-top: 2px solid var(--color-primary);
+  box-shadow: 0 0 10px rgba(15, 240, 252, 0.2);
+}
+
+.bar-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 10px;
+}
+
+/* Transaction Styles */
+.tx-icon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.tx-icon-dot.credit { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.tx-icon-dot.debit { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.tx-desc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.tx-amount.credit { color: #4ade80; }
+.tx-amount.debit { color: #f87171; }
+
+/* Grid specific sizing */
+.main-balance { grid-column: span 2; }
+.virtual-card-container { grid-column: span 1; }
+.analytics-card { grid-column: span 1; }
+.history-card { grid-column: span 1; }
+.contacts-card { grid-column: span 1; }
+
+@media (max-width: 1100px) {
+  .wallet-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .main-balance { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  .wallet-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-balance, .virtual-card-container, .analytics-card, .history-card, .contacts-card {
+    grid-column: span 1;
+  }
+}
+
+/* Preserve original styles where needed */
+.upi-scan-area {
+  background: rgba(0,0,0,0.5);
+  border: 1px dashed var(--color-secondary);
+  padding: 1.5rem;
+}
+
+.upi-qr-placeholder {
+  height: 120px;
+  width: 120px;
+  margin: 0 auto 1.5rem;
+  border: 2px solid var(--color-primary);
+  position: relative;
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(15,240,252,0.1) 10px, rgba(15,240,252,0.1) 20px);
+}
+
+.scan-line {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 2px;
+  background: var(--color-secondary);
+  box-shadow: 0 0 10px var(--color-secondary);
+  animation: scan 2s infinite linear;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.preset-amounts { display: flex; gap: 0.5rem; }
+.preset-btn {
+  flex: 1; border: 1px solid var(--color-secondary); color: var(--color-text); padding: 0.4rem; font-family: var(--font-mono); font-size: 0.8rem;
+}
+.custom-input {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-family: var(--font-mono); padding: 0.5rem; outline: none;
+}
+
+.v-card {
+  background: linear-gradient(135deg, #111, #222);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.3s;
+}
+
+.v-card.revealed { border-color: var(--color-primary); box-shadow: 0 0 20px rgba(15, 240, 252, 0.1); }
+.v-card-number { font-family: 'Share Tech Mono'; font-size: 1.2rem; letter-spacing: 3px; color: #fff; text-align: center; }
+.v-label { display: block; font-family: var(--font-mono); font-size: 0.55rem; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+.v-value { font-family: var(--font-mono); font-weight: bold; font-size: 0.9rem; color: #fff; }
